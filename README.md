@@ -44,11 +44,15 @@ dotnet run
 
 ## Known issues
 
-- None have been identified
+- Chord blocks keep responding to previously held keys.
+- The treble and bass clefs are slightly too large.
+- Stems on quavers, semiquavers etc. need fixing.
+- Ledger line placement needs adjusting.
 
-## Other things to add
+## Planned
 
-- More backgrounds [x]
-- Foreground
-- Sprites for characters [x]
+- More backgrounds, a foreground/floor, and sprites for characters and enemies
+- Key-signature highlighting on the staff
+- Sound effects for buttons
+- Particles, gradients and motion blur
 - Tips before levels
