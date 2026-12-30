@@ -1,0 +1,162 @@
+{
+    "SongName": "Kawasaki",
+    "Author": "Subshock & Evangelos",
+    "Genre": "Bass House",
+    "InitialBackground": "bg_volcaniccity",
+    "InitialBackgroundColorHex": "#3B0000",
+    "InitialStaveColorHex": "#FF0000",
+    "InitialNoteColorHex": "#FFFFFF",
+    "AudioSyncOffset": 0.0,
+    "Events": [
+        {
+            "Bar": 2,
+            "Beat": 1,
+            "EventType": "PulseColor",
+            "Target": "Background",
+            "FadeInBeats": 0,
+            "HoldBeats": 1,
+            "FadeOutBeats": 4,
+            "ColorHex": "#00FF14",
+            "IsAdditive": false
+        },
+        {
+            "Bar": 2,
+            "Beat": 1,
+            "EventType": "PulseColor",
+            "Target": "Stave",
+            "FadeInBeats": 0,
+            "HoldBeats": 1,
+            "FadeOutBeats": 4,
+            "ColorHex": "#00FF14",
+            "IsAdditive": false
+        },
+        {
+            "Bar": 2,
+            "Beat": 1,
+            "EventType": "PulseEffect",
+            "EffectName": "God Rays",
+            "Intensity": 0.95,
+            "Angle": 0,
+            "FilterMode": 1,
+            "FadeInBeats": 0,
+            "HoldBeats": 1,
+            "FadeOutBeats": 6
+        },
+        {
+            "Bar": 4,
+            "Beat": 1,
+            "EventType": "PulseColor",
+            "Target": "Background",
+            "FadeInBeats": 0,
+            "HoldBeats": 0,
+            "FadeOutBeats": 3,
+            "ColorHex": "#00FF14BB",
+            "IsAdditive": false
+        },
+        {
+            "Bar": 4,
+            "Beat": 1,
+            "EventType": "PulseColor",
+            "Target": "Stave",
+            "FadeInBeats": 0,
+            "HoldBeats": 0,
+            "FadeOutBeats": 3,
+            "ColorHex": "#00FF14BB",
+            "IsAdditive": false
+        },
+        {
+            "Bar": 6,
+            "Beat": 1,
+            "EventType": "PulseColor",
+            "Target": "Background",
+            "FadeInBeats": 0,
+            "HoldBeats": 1,
+            "FadeOutBeats": 4,
+            "ColorHex": "#00FF14",
+            "IsAdditive": false
+        },
+        {
+            "Bar": 6,
+            "Beat": 1,
+            "EventType": "PulseColor",
+            "Target": "Stave",
+            "FadeInBeats": 0,
+            "HoldBeats": 1,
+            "FadeOutBeats": 4,
+            "ColorHex": "#00FF14",
+            "IsAdditive": false
+        },
+        {
+            "Bar": 6,
+            "Beat": 1,
+            "EventType": "PulseEffect",
+            "EffectName": "God Rays",
+            "Intensity": 0.95,
+            "Angle": 0,
+            "FilterMode": 1,
+            "FadeInBeats": 0,
+            "HoldBeats": 1,
+            "FadeOutBeats": 6
+        },
+        {
+            "Bar": 8,
+            "Beat": 1,
+            "EventType": "PulseColor",
+            "Target": "Background",
+            "FadeInBeats": 0,
+            "HoldBeats": 0,
+            "FadeOutBeats": 3,
+            "ColorHex": "#00FF14BB",
+            "IsAdditive": false
+        },
+        {
+            "Bar": 8,
+            "Beat": 1,
+            "EventType": "PulseColor",
+            "Target": "Stave",
+            "FadeInBeats": 0,
+            "HoldBeats": 0,
+            "FadeOutBeats": 3,
+            "ColorHex": "#00FF14BB",
+            "IsAdditive": false
+        },
+        {
+            "Bar": 17,
+            "Beat": 1,
+            "EventType": "ToggleBassClef",
+            "ToggleState": true
+        },
+        {
+            "Bar": 17,
+            "Beat": 1,
+            "EventType": "AnimateEffect",
+            "EffectName": "Color Filter",
+            "Intensity": 0.9,
+            "Angle": 0,
+            "FilterMode": 1,
+            "DurationBeats": 0
+        },
+        {
+            "Bar": 18,
+            "Beat": 4,
+            "EventType": "AnimateEffect",
+            "EffectName": "Color Filter",
+            "Intensity": 0,
+            "Angle": 0,
+            "FilterMode": 1,
+            "DurationBeats": 0
+        },
+        {
+            "Bar": 18,
+            "Beat": 4,
+            "EventType": "PulseEffect",
+            "EffectName": "God Rays",
+            "Intensity": 0.95,
+            "Angle": 90,
+            "FilterMode": 1,
+            "FadeInBeats": 0,
+            "HoldBeats": 0.3,
+            "FadeOutBeats": 0.7
+        }
+    ]
+}

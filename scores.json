@@ -10,5 +10,53 @@
     "Accuracy": 80.952385,
     "Rank": "B",
     "MaxCombo": 42
+  },
+  "Levels/World2/level9.mid": {
+    "Score": 0,
+    "Accuracy": 0,
+    "Rank": "F",
+    "MaxCombo": 0
+  },
+  "Levels/World1/level5.mid": {
+    "Score": 48750,
+    "Accuracy": 66.326515,
+    "Rank": "C",
+    "MaxCombo": 41
+  },
+  "Levels/World1/level4.mid": {
+    "Score": 28300,
+    "Accuracy": 93.39934,
+    "Rank": "A",
+    "MaxCombo": 101
+  },
+  "Levels/World1/level6.mid": {
+    "Score": 67400,
+    "Accuracy": 76.15814,
+    "Rank": "B",
+    "MaxCombo": 56
+  },
+  "Levels/World1/level7.mid": {
+    "Score": 115700,
+    "Accuracy": 73.042946,
+    "Rank": "C",
+    "MaxCombo": 31
+  },
+  "Levels/World1/level8.mid": {
+    "Score": 44400,
+    "Accuracy": 88.62277,
+    "Rank": "A",
+    "MaxCombo": 62
+  },
+  "Levels/World1/level7_easy.mid": {
+    "Score": 81500,
+    "Accuracy": 91.47027,
+    "Rank": "A",
+    "MaxCombo": 75
+  },
+  "Levels/World1/level2.mid": {
+    "Score": 49850,
+    "Accuracy": 90.801445,
+    "Rank": "A",
+    "MaxCombo": 87
   }
 }

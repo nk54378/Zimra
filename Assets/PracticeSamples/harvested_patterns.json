@@ -1,0 +1,457 @@
+{
+  "presets": [
+    {
+      "Id": "harv_halftime_surface_tension",
+      "Chords": [
+        "IV",
+        "ii7",
+        "ii",
+        "iii",
+        "iii",
+        "vi",
+        "vi",
+        "vi"
+      ],
+      "Genres": [
+        "halftime"
+      ],
+      "Source": "halftime/Surface Tension.mp3",
+      "KeyMajor": "Db",
+      "Bpm": 172,
+      "Confidence": 0.803
+    },
+    {
+      "Id": "harv_bass_house_subshock_evangelos_kawasaki",
+      "Chords": [
+        "vi",
+        "vi",
+        "vi",
+        "ii7"
+      ],
+      "Genres": [
+        "bass_house"
+      ],
+      "Source": "bass_house/Subshock & Evangelos - Kawasaki.mp3",
+      "KeyMajor": "Ab",
+      "Bpm": 129,
+      "Confidence": 0.8
+    },
+    {
+      "Id": "harv_dembow_beat_it_up_extended_mix",
+      "Chords": [
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "IV"
+      ],
+      "Genres": [
+        "dembow"
+      ],
+      "Source": "dembow/Beat It Up (Extended Mix).mp3",
+      "KeyMajor": "Eb",
+      "Bpm": 105,
+      "Confidence": 0.795
+    },
+    {
+      "Id": "harv_halftime_rally_the_troops",
+      "Chords": [
+        "vi",
+        "vi",
+        "V",
+        "V",
+        "ii",
+        "ii",
+        "iii",
+        "iii"
+      ],
+      "Genres": [
+        "halftime"
+      ],
+      "Source": "halftime/Rally The Troops.mp3",
+      "KeyMajor": "F",
+      "Bpm": 152,
+      "Confidence": 0.769
+    },
+    {
+      "Id": "harv_riddim_liquid_all_without_saying_a_word",
+      "Chords": [
+        "ii7",
+        "V",
+        "viidim",
+        "viidim",
+        "vi",
+        "vi",
+        "viidim",
+        "iii7"
+      ],
+      "Genres": [
+        "riddim_liquid"
+      ],
+      "Source": "riddim_liquid/All Without Saying A Word.mp3",
+      "KeyMajor": "F",
+      "Bpm": 148,
+      "Confidence": 0.684
+    },
+    {
+      "Id": "harv_bass_house_pegboard_nerds_stonebank_welcome_to_",
+      "Chords": [
+        "IVmaj7",
+        "V7",
+        "V",
+        "vi7",
+        "vi7",
+        "vi7",
+        "vi7",
+        "vi7"
+      ],
+      "Genres": [
+        "bass_house"
+      ],
+      "Source": "bass_house/Pegboard Nerds & Stonebank - Welcome to the Club.mp3",
+      "KeyMajor": "Ab",
+      "Bpm": 129,
+      "Confidence": 0.659
+    },
+    {
+      "Id": "harv_dembow_eastern_bounce_extended_mix",
+      "Chords": [
+        "VI7",
+        "iii7",
+        "vi",
+        "vi",
+        "vi",
+        "IVmaj7",
+        "vi",
+        "vi"
+      ],
+      "Genres": [
+        "dembow"
+      ],
+      "Source": "dembow/Eastern Bounce (Extended Mix).mp3",
+      "KeyMajor": "Ab",
+      "Bpm": 105,
+      "Confidence": 0.654
+    },
+    {
+      "Id": "harv_riddim_liquid_make_em_proud",
+      "Chords": [
+        "iii7",
+        "Imaj7",
+        "Imaj7",
+        "vi7",
+        "iii7",
+        "Imaj7",
+        "Imaj7",
+        "vi"
+      ],
+      "Genres": [
+        "riddim_liquid"
+      ],
+      "Source": "riddim_liquid/Make 'em Proud.mp3",
+      "KeyMajor": "Ab",
+      "Bpm": 144,
+      "Confidence": 0.652
+    },
+    {
+      "Id": "harv_dembow_pronto",
+      "Chords": [
+        "vi",
+        "IVmaj7",
+        "vi",
+        "IVmaj7",
+        "vi",
+        "iii7",
+        "III7",
+        "iii7"
+      ],
+      "Genres": [
+        "dembow"
+      ],
+      "Source": "dembow/Pronto.mp3",
+      "KeyMajor": "Ab",
+      "Bpm": 98,
+      "Confidence": 0.645
+    }
+  ],
+  "grooves": [
+    {
+      "Id": "harv_bass_house_pegboard_nerds_stonebank_welcome_to_",
+      "Name": "Pegboard Nerds & Stone (bass_house)",
+      "Adventurous": false,
+      "Swing": 0.0,
+      "Kick16": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "Snare16": [
+        4,
+        12
+      ],
+      "Hat16": [
+        0,
+        2,
+        4,
+        8,
+        9,
+        10,
+        12,
+        14
+      ],
+      "OpenHat16": [
+        6
+      ],
+      "ClapBackbeat": true,
+      "TempoBand": 2,
+      "Genre": "bass_house",
+      "Bpm": 129
+    },
+    {
+      "Id": "harv_bass_house_subshock_evangelos_kawasaki",
+      "Name": "Subshock & Evangelos - (bass_house)",
+      "Adventurous": false,
+      "Swing": 0.09,
+      "Kick16": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "Snare16": [
+        4,
+        12,
+        14
+      ],
+      "Hat16": [
+        0,
+        4,
+        8,
+        12,
+        14
+      ],
+      "OpenHat16": [
+        2,
+        6,
+        10
+      ],
+      "ClapBackbeat": true,
+      "TempoBand": 2,
+      "Genre": "bass_house",
+      "Bpm": 129
+    },
+    {
+      "Id": "harv_dembow_beat_it_up_extended_mix",
+      "Name": "Beat It Up (Extended M (dembow)",
+      "Adventurous": false,
+      "Swing": 0.0,
+      "Kick16": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "Snare16": [
+        2,
+        4,
+        7,
+        10,
+        15
+      ],
+      "Hat16": [
+        2,
+        4,
+        7,
+        10,
+        12,
+        15
+      ],
+      "OpenHat16": [
+        1
+      ],
+      "ClapBackbeat": true,
+      "TempoBand": 2,
+      "Genre": "dembow",
+      "Bpm": 105
+    },
+    {
+      "Id": "harv_dembow_eastern_bounce_extended_mix",
+      "Name": "Eastern Bounce (Extend (dembow)",
+      "Adventurous": false,
+      "Swing": 0.0,
+      "Kick16": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "Snare16": [
+        3,
+        6,
+        11,
+        14
+      ],
+      "Hat16": [
+        3,
+        6,
+        8,
+        11,
+        12,
+        14
+      ],
+      "OpenHat16": [
+        0
+      ],
+      "ClapBackbeat": true,
+      "TempoBand": 2,
+      "Genre": "dembow",
+      "Bpm": 105
+    },
+    {
+      "Id": "harv_dembow_pronto",
+      "Name": "Pronto (dembow)",
+      "Adventurous": false,
+      "Swing": 0.13,
+      "Kick16": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "Snare16": [
+        2,
+        10,
+        15
+      ],
+      "Hat16": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        12,
+        15
+      ],
+      "OpenHat16": [
+        11,
+        14
+      ],
+      "ClapBackbeat": true,
+      "TempoBand": 1,
+      "Genre": "dembow",
+      "Bpm": 98
+    },
+    {
+      "Id": "harv_halftime_rally_the_troops",
+      "Name": "Rally The Troops (halftime)",
+      "Adventurous": false,
+      "Swing": 0.0,
+      "Kick16": [
+        0,
+        4,
+        6,
+        12
+      ],
+      "Snare16": [
+        8
+      ],
+      "Hat16": [
+        2,
+        6,
+        8,
+        14
+      ],
+      "OpenHat16": [
+        0,
+        4,
+        12
+      ],
+      "ClapBackbeat": true,
+      "TempoBand": 3,
+      "Genre": "halftime",
+      "Bpm": 152
+    },
+    {
+      "Id": "harv_halftime_surface_tension",
+      "Name": "Surface Tension (halftime)",
+      "Adventurous": false,
+      "Swing": 0.0,
+      "Kick16": [
+        6
+      ],
+      "Snare16": [
+        4,
+        8
+      ],
+      "Hat16": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "OpenHat16": [],
+      "ClapBackbeat": true,
+      "TempoBand": 3,
+      "Genre": "halftime",
+      "Bpm": 172
+    },
+    {
+      "Id": "harv_riddim_liquid_all_without_saying_a_word",
+      "Name": "All Without Saying A W (riddim_liquid)",
+      "Adventurous": false,
+      "Swing": 0.23,
+      "Kick16": [
+        0
+      ],
+      "Snare16": [
+        8
+      ],
+      "Hat16": [
+        0,
+        4,
+        8
+      ],
+      "OpenHat16": [],
+      "ClapBackbeat": true,
+      "TempoBand": 3,
+      "Genre": "riddim_liquid",
+      "Bpm": 148
+    },
+    {
+      "Id": "harv_riddim_liquid_make_em_proud",
+      "Name": "Make 'em Proud (riddim_liquid)",
+      "Adventurous": false,
+      "Swing": 0.0,
+      "Kick16": [
+        0,
+        8
+      ],
+      "Snare16": [
+        8
+      ],
+      "Hat16": [
+        0,
+        2,
+        3,
+        8,
+        10,
+        14
+      ],
+      "OpenHat16": [],
+      "ClapBackbeat": true,
+      "TempoBand": 3,
+      "Genre": "riddim_liquid",
+      "Bpm": 144
+    }
+  ]
+}

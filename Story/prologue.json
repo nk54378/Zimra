@@ -1,53 +1,586 @@
 {
-    "Characters": {
-        "Tehilo": { "Color": "#66BFFF", "Shape": "quad" }
+  "Characters": {
+    "Tehilo": {
+      "Color": "#FA3834",
+      "Shape": "quad"
     },
-    "Slides": [
+    "Mizmiri": {
+      "Color": "#ffd439",
+      "Shape": "circle"
+    },
+    "Hashira": {
+      "Color": "#ba41ff",
+      "Shape": "triangle"
+    },
+    "Zayelo": {
+      "Style": "hologram",
+      "Color": "#009dfd",
+      "Shape": "circle"
+    }
+  },
+  "Slides": [
+    {
+      "Background": "starry_background",
+      "BackgroundColor": "#14204A",
+      "BackgroundColor2": "#060A18",
+      "Effect": "calm",
+      "Caption": "ZIMRA",
+      "CaptionSub": "Home",
+      "Left": [
+        "Tehilo",
+        "Mizmiri"
+      ],
+      "Right": [
+        "Hashira"
+      ],
+      "BackgroundBrightness": 0.55,
+      "Lines": [
         {
-            "Background": "starry_background",
-            "BackgroundColor": "#14204A", "BackgroundColor2": "#060A18",
-            "BackgroundBrightness": 0.55,
-            "Effect": "calm",
-            "Caption": "ZIMRA",
-            "CaptionSub": "Home",
-            "Left": ["Tehilo"],
-            "Lines": [
-                { "Speaker": "Narrator", "Text": "Zimra. A small blue world where everything moved in rhythm." },
-                { "Speaker": "Narrator", "Text": "The rivers kept time, the wind carried melodies, and every Zimran learned to read music before they could read words." },
-                { "Speaker": "Tehilo", "Expression": "happy", "Text": "Another perfect evening. Even the stars sound in tune tonight." }
-            ]
+          "Speaker": "Narrator",
+          "Text": "Zimra, a world where music was part of everyday life: heard, shared, and often played without a score."
         },
         {
-            "BackgroundColor": "#2A1240", "BackgroundColor2": "#08040F",
-            "Effect": "signal",
-            "Left": ["Tehilo"],
-            "Lines": [
-                { "Speaker": "Tehilo", "Expression": "surprised", "Text": "...Huh? What are those lines in the sky?" },
-                { "Speaker": "Narrator", "Text": "Five bright lines stretched across the horizon. Then, one by one, notes began to appear on them." },
-                { "Speaker": "Tehilo", "Expression": "neutral", "Text": "It looks like a stave. Is someone writing music across the sky?" }
-            ]
+          "Speaker": "Narrator",
+          "Text": "One of Tehilo's friends, Zayelo, had the opportunity to study music in a distant planet, called Kensara."
         },
         {
-            "BackgroundColor": "#3A0A10", "BackgroundColor2": "#0A0204",
-            "Effect": "alarm",
-            "Left": ["Tehilo"],
-            "Lines": [
-                { "Speaker": "Narrator", "Text": "Then the music played, and they came.", "Shake": 16, "Flash": "#FA3834", "Enemies": 4 },
-                { "Speaker": "Tehilo", "Expression": "scared", "Text": "Everyone, get to the ships! Go, go, go!", "Shake": 8 },
-                { "Speaker": "Narrator", "Text": "They struck exactly where the notes had pointed. Every blow landed on the beat." },
-                { "Speaker": "Tehilo", "Expression": "sad", "Text": "It's like they knew exactly where we'd be..." }
-            ]
+          "Speaker": "Narrator",
+          "Text": "Tehilo and his two other friends couldn't see him off in person, so Tehilo decides to set up a holographic call."
         },
         {
-            "BackgroundColor": "#060A18", "BackgroundColor2": "#000000",
-            "Effect": "warp",
-            "Left": ["Tehilo"],
-            "Lines": [
-                { "Speaker": "Narrator", "Text": "The Zimrans fled in every direction. Families, friends, whole towns, scattered across the stars." },
-                { "Speaker": "Tehilo", "Expression": "sad", "Text": "Hello? Is anyone on this channel? Anyone from Zimra?" },
-                { "Speaker": "Narrator", "Text": "No one answered. With his ship failing, Tehilo set a course for the nearest sign of life he could find." },
-                { "Speaker": "Narrator", "Text": "...", "Shake": 20, "Flash": "#FFFFFF", "Left": [] }
-            ]
+          "Speaker": "Tehilo",
+          "Text": "I hope the connection is working, I spent a long time making sure the projection looked good.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "You mean making sure you look good in the projection?",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "I don't see why both can't be true...",
+          "Expression": "happy"
         }
-    ]
+      ]
+    },
+    {
+      "BackgroundColor": "#1C244D",
+      "BackgroundColor2": "#080A22",
+      "Effect": "signal",
+      "Caption": "A CALL BETWEEN WORLDS",
+      "CaptionSub": "Farewell",
+      "Left": [
+        "Tehilo",
+        "Mizmiri"
+      ],
+      "Right": [
+        "Zayelo",
+        "Hashira"
+      ],
+      "Lines": [
+        {
+          "Speaker": "Narrator",
+          "Text": ""
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Zayelo! I'm sorry we weren't able to say goodbye to you in person...",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Zayelo",
+          "Text": "Don't worry, it's cool. It's a privilege to be able to see you at all.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Isn't that humbling, having the opportunity to study music at Kensara, but still considering ME a privilege?",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "Can you believe this guy?",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "It seems like you still need humbling...",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Zayelo",
+          "Text": "Anyway, now that we can see and hear each other through the hologram...",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Zayelo",
+          "Text": "...we should have a go playing that tune we always do.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "That's a great idea!",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "Let's hope Tehilo follows the arrangement this time.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "What arrangement? I thought we were improvising.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "That is exactly what worries me...",
+          "Expression": "happy"
+        }
+      ]
+    },
+    {
+      "BackgroundColor": "#1C244D",
+      "BackgroundColor2": "#080A22",
+      "Effect": "calm",
+      "Caption": "A CALL BETWEEN WORLDS",
+      "CaptionSub": "An old question",
+      "Left": [
+        "Tehilo",
+        "Mizmiri"
+      ],
+      "Right": [
+        "Zayelo",
+        "Hashira"
+      ],
+      "Lines": [
+        {
+          "Speaker": "Zayelo",
+          "Text": "Actually, Tehilo... how do you do that? Just walk onstage and play whatever comes to mind?",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Zayelo",
+          "Text": "You used to get nervous even playing in front of us.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "You ain't gonna believe this, but I was actually just younger and less impressive. Difficult to imagine, I know.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "Painfully difficult.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "I bet it is. Anyway, since I think you want a genuine answer...",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "...do you remember when my uncle took me to train on another planet?",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "The sword lessons? You complained about those for months.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Yeah, them.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Zayelo",
+          "Text": "So you mean to tell me that learning how to use a sword taught you how to improvise on stage?",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Obviously not, you jokeman. I could improvise long before that. It's a skill which I'm pretty sure I was born with.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "However, I was afraid of getting things wrong when playing in front of people.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "My instructor said you cannot predict every move. You practise, you pay attention, and when the moment comes, you commit.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Zayelo",
+          "Text": "And you realised performing was the same?",
+          "Expression": "surprised"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "That's why you never saw me improvise before then, and also why I seemed to instantly get better the moment I got back.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "That explains the confidence. Not the ego.",
+          "Expression": "happy"
+        }
+      ]
+    },
+    {
+      "BackgroundColor": "#182544",
+      "BackgroundColor2": "#070C1E",
+      "Effect": "calm",
+      "Caption": "ONE LAST TUNE",
+      "CaptionSub": "Across the distance",
+      "Left": [
+        "Tehilo",
+        "Mizmiri"
+      ],
+      "Right": [
+        "Zayelo",
+        "Hashira"
+      ],
+      "Lines": [
+        {
+          "Speaker": "Narrator",
+          "Text": "They traded a familiar little tune over the call. Tehilo answered it with an improvised variation."
+        },
+        {
+          "Speaker": "Zayelo",
+          "Text": "There it is. You never play it the same way twice.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Then you'd better remember this version.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "I can't wait for you to return, so we can play in person again!",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Zayelo",
+          "Text": "Why don't you visit me on Kensara one day? You don't have to stay on Zimra all your life y'know.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "I'd love to leave Zimra one day, see what's out there",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "It's been a while since I last left myself. Visiting another planet again would be a fun experience.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "For a moment, the hologram flickered. A thin row of strange symbols flashed across it, then vanished."
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "What happened there?",
+          "Expression": "surprised"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Don't tell me the connection ain't working...",
+          "Expression": "neutral"
+        }
+      ]
+    },
+    {
+      "BackgroundColor": "#2A1240",
+      "BackgroundColor2": "#08040F",
+      "Effect": "signal",
+      "Caption": "SIGNAL LOST",
+      "CaptionSub": "An interrupted goodbye",
+      "Left": [
+        "Tehilo",
+        "Mizmiri"
+      ],
+      "Right": [
+        "Zayelo",
+        "Hashira"
+      ],
+      "Lines": [
+        {
+          "Speaker": "Zayelo",
+          "Text": "Wait. The navigation display is going strange. What is that?",
+          "Expression": "surprised"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "There is something on our city screens too.",
+          "Expression": "surprised"
+        },
+        {
+          "Speaker": "Zayelo",
+          "Text": "Hold on, I think the route is—",
+          "Expression": "scared",
+          "Shake": 3
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "The hologram broke into fragments and disappeared.",
+          "Right": ["Hashira"]
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Hello? Zayelo?! Can you hear me?",
+          "Expression": "surprised"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "...Nothing.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "Network issues in the 34th century?",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "Something tells me that this isn't just bad connection...",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "Tehilo. Look outside.",
+          "Expression": "scared"
+        }
+      ]
+    },
+    {
+      "BackgroundColor": "#3A0A10",
+      "BackgroundColor2": "#0A0204",
+      "Effect": "alarm",
+      "Caption": "THE FIRST STRIKE",
+      "CaptionSub": "Zimra under attack",
+      "Left": [
+        "Tehilo",
+        "Mizmiri"
+      ],
+      "Right": [
+        "Hashira"
+      ],
+      "Lines": [
+        {
+          "Speaker": "Narrator",
+          "Text": "An unfamiliar melody began to echo throughout the city. Intricate, deliberate, almost mechanical."
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "Where is that music coming from?",
+          "Expression": "surprised"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "As the melody continued, strange symbols spread across the sky and public displays."
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "As those symbols spread across the sky, explosions began to shake the city.",
+          "Shake": 14,
+          "Flash": "#FA3834"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "Strange enemies advanced in bursts, as though they were moving to a rhythm no one could hear.",
+          "Enemies": 4,
+          "Shake": 10
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "What are those? Sentient shapes?",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "Whatever they are, they're coming this way!",
+          "Expression": "scared"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Get away from the street! Everybody, move!",
+          "Expression": "scared"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "The three friends reached a junction. One path led to the evacuation station; another led towards civilians trapped behind a damaged passage."
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "There are people trapped behind that passage!",
+          "Expression": "scared"
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "I know a way through the lower district. I can get them out.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Then take it. I will keep these things busy.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "By yourself? There are too many!",
+          "Expression": "surprised"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "I have handled worse.",
+          "Expression": "happy"
+        },
+        {
+          "Speaker": "Mizmiri",
+          "Text": "For example...",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "...I will get back to you on that.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Hashira",
+          "Text": "We meet at the evacuation station. Do not disappear on us.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Would not dream of it. Go!",
+          "Expression": "neutral"
+        }
+      ]
+    },
+    {
+      "BackgroundColor": "#330E1C",
+      "BackgroundColor2": "#08040F",
+      "Effect": "alarm",
+      "Caption": "THE LAST WAY OUT",
+      "CaptionSub": "Separated",
+      "Left": [
+        "Tehilo"
+      ],
+      "Lines": [
+        {
+          "Speaker": "Narrator",
+          "Text": "Tehilo drew the sword he had trained with as a child and held the attackers back while his friends led the civilians away.",
+          "Shake": 9,
+          "Enemies": 4
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "He could react to their strikes, but the attackers seemed to anticipate his movements. More kept arriving."
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "All right. That is enough heroics for one evening.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "By the time he reached the evacuation station, emergency launches were already underway. The promised meeting point was empty."
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Where are you two? Answer me!",
+          "Expression": "scared"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "Only static. As much as Tehilo would have liked to establish contact, the enemies were closing in."
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "Tehilo looked to his armband. A staple of prime Zimran technology."
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "Aside from being effective communication devices, they also contained a holographic spaceship, which can be deployed in emergencies."
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "I reckon this counts as an emergency...",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Don't worry, Zayelo, Hashira, Mizmiri. I will find you. All of you.",
+          "Expression": "neutral"
+        }
+      ]
+    },
+    {
+      "BackgroundColor": "#060A18",
+      "BackgroundColor2": "#000000",
+      "Effect": "warp",
+      "Caption": "NO WAY BACK",
+      "CaptionSub": "Emergency descent",
+      "Left": [
+        "Tehilo"
+      ],
+      "Lines": [
+        {
+          "Speaker": "Narrator",
+          "Text": "Tehilo took off in the ship at full speed, and was able to successfully clear Zimra",
+          "Shake": 12,
+          "Flash": "#FA3834"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "However, a large blast damaged his navigation systems before he could reach safely.",
+          "Shake": 12,
+          "Flash": "#FA3834"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Come on, come on... Just give me SOMEWHERE to land.",
+          "Expression": "scared"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "Long-range navigation was gone. The nearest reachable emergency landing location was a planet called Auvora."
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "There seems to be a planet nearby... called 'Auvora'.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Ain't no planet I've ever heard of, but I can't exactly be picky right now.",
+          "Expression": "neutral"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "The damaged ship plunged through the atmosphere. Tehilo fought the controls, but the ground was approaching too quickly."
+        },
+        {
+          "Speaker": "Tehilo",
+          "Text": "Oh, that is not good—",
+          "Expression": "scared"
+        },
+        {
+          "Speaker": "Narrator",
+          "Text": "...",
+          "Shake": 20,
+          "Flash": "#FFFFFF",
+          "Left": []
+        }
+      ]
+    }
+  ]
 }

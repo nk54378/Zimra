@@ -37,6 +37,12 @@ namespace RhythmGameUI
         public string? Portrait;
         /// <summary>Placeholder body shape: "quad" (slanted quadrilateral) or "round".</summary>
         public string Shape = "round";
+        /// <summary>Default portrait effect: none, hidden (dark + "???"), shadow (dark + real name), hologram, silhouette.</summary>
+        public string Style = "none";
+        /// <summary>Name shown when Style is "hidden" (defaults to "???").</summary>
+        public string? HiddenName;
+        /// <summary>Optional hex tint for hologram/silhouette (defaults to cyan #50D2FF for hologram).</summary>
+        public string? StyleColor;
     }
 
     class Slide
@@ -57,6 +63,8 @@ namespace RhythmGameUI
         public int Enemies;
         public bool Boss;
         public List<Line> Lines = new();
+        /// <summary>Optional per-character style overrides when this slide opens (e.g. { "Azaro": "hidden" }).</summary>
+        public Dictionary<string, string>? Styles;
     }
 
     class Line
@@ -78,6 +86,12 @@ namespace RhythmGameUI
 
         public int? RequirePitch;
         public string? RequirePitchName;
+        /// <summary>Changes the active speaker's style from this line onward (e.g. "none" to reveal a hidden character).</summary>
+        public string? Style;
+        /// <summary>Changes any character's style on this line (even if they aren't speaking).</summary>
+        public Dictionary<string, string>? Styles;
+        /// <summary>Optional one-line override for the dialogue name tag (e.g. "Mysterious Voice").</summary>
+        public string? DisplayName;
     }
 
 #pragma warning restore CS0649
@@ -94,19 +108,24 @@ namespace RhythmGameUI
         {
             try
             {
-                if (File.Exists(StoryProgressFile))
-                    storyProgress = JsonSerializer.Deserialize<StoryProgress>(File.ReadAllText(StoryProgressFile)) ?? new();
+                string path = SavePath(StoryProgressFile);
+                if (!File.Exists(path) && File.Exists(StoryProgressFile)) path = StoryProgressFile; // migrate old local save
+                if (File.Exists(path))
+                    storyProgress = JsonSerializer.Deserialize<StoryProgress>(File.ReadAllText(path)) ?? new();
             }
             catch (Exception ex) { Console.WriteLine("[Story] Could not read progress: " + ex.Message); }
         }
 
         static void SaveStoryProgress()
         {
-            try { File.WriteAllText(StoryProgressFile, JsonSerializer.Serialize(storyProgress, new JsonSerializerOptions { WriteIndented = true })); }
+            try { WriteFileAtomic(SavePath(StoryProgressFile), JsonSerializer.Serialize(storyProgress, new JsonSerializerOptions { WriteIndented = true })); }
             catch (Exception ex) { Console.WriteLine("[Story] Could not save progress: " + ex.Message); }
         }
 
-        static bool CutsceneExists(string id) => File.Exists(Path.Combine(StoryFolder, id + ".json"));
+        static bool IsSafeStoryId(string? id) =>
+            !string.IsNullOrWhiteSpace(id) && Path.GetFileName(id) == id && !id.Contains("..");
+
+        static bool CutsceneExists(string id) => IsSafeStoryId(id) && FileExistsCached(Path.Combine(StoryFolder, id + ".json"));
         static bool CutsceneSeen(string id) => storyProgress.Seen.Contains(id, StringComparer.OrdinalIgnoreCase);
 
         /// <summary>
@@ -130,6 +149,25 @@ namespace RhythmGameUI
             return ids.ToArray();
         }
 
+        /// <summary>Cutscenes to play after beating a level: Story/world1_level10_outro.json, plus world1_outro.json after the boss.</summary>
+        static string[] LevelOutroStoryIds(int world, int index)
+        {
+            if (world < 1 || world > worlds.Length || index < 0) return Array.Empty<string>();
+            var ids = new List<string> { $"world{world}_level{index + 1}_outro" };
+            if (index == worlds[world - 1].Map.Length - 1) ids.Add($"world{world}_outro");
+            return ids.ToArray();
+        }
+
+        /// <summary>Resolves (world, levelIndex) from the map selection, or from currentMidiPath if launched via --level.</summary>
+        static (int world, int index) CurrentStoryTarget()
+        {
+            if (selectedLevelIndex >= 0) return (selectedWorld, selectedLevelIndex);
+            string basePath = BaseLevelPath(currentMidiPath).Replace('\\', '/');
+            var m = System.Text.RegularExpressions.Regex.Match(basePath, @"World(\d+)/level(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (m.Success) return (int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value) - 1);
+            return (selectedWorld, -1);
+        }
+
         // ---------------- Player state ----------------
         static readonly Queue<string> cutsceneQueue = new();
         static Action? cutsceneDone;
@@ -146,6 +184,117 @@ namespace RhythmGameUI
         static string stageEffect = "none";
         static readonly Dictionary<string, string> expressions = new(StringComparer.OrdinalIgnoreCase);
         static readonly Dictionary<string, float> actorAppear = new(StringComparer.OrdinalIgnoreCase);
+        static readonly Dictionary<string, string> actorStyles = new(StringComparer.OrdinalIgnoreCase);
+
+        static Shader storyPortraitShader;
+        static int spModeLoc, spTimeLoc, spTintLoc;
+
+        const string StoryPortraitShaderCode = @"
+        #version 330
+        in vec2 fragTexCoord;
+        in vec4 fragColor;
+        out vec4 finalColor;
+        uniform sampler2D texture0;
+
+        uniform int styleMode;   // 1 = shadow/hidden, 2 = hologram, 3 = silhouette
+        uniform float time;
+        uniform vec3 tintColor;
+
+        float hash11(float p)
+        {
+            return fract(sin(p * 127.1) * 43758.5453123);
+        }
+
+        void main()
+        {
+            if (styleMode == 1) // Shadow / Hidden: desaturated, darkened, alpha-locked black gradient
+            {
+                vec4 tex = texture(texture0, fragTexCoord);
+                if (tex.a <= 0.001) { finalColor = vec4(0.0); return; }
+
+                float luma = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+                vec3 desat = mix(tex.rgb, vec3(luma), 0.80) * 0.48;
+
+                // Vertical black gradient (fragTexCoord.y: 0.0 = top/head, 1.0 = bottom/feet).
+                // Swap 0.12 and 0.65 if you want the darkness heaviest at the bottom instead.
+                float grad = mix(0.12, 0.65, smoothstep(0.05, 0.90, fragTexCoord.y));
+                finalColor = vec4(desat * grad, tex.a) * fragColor;
+                return;
+            }
+
+            if (styleMode == 2) // Hologram: translucent, scanlines, light sweep, flicker & glitch slice
+            {
+                float band = floor(fragTexCoord.y * 22.0);
+                float tick = floor(time * 9.0);
+                float glitchOn = step(0.86, hash11(floor(time * 3.2) * 19.3)) * step(0.88, hash11(band + tick * 7.1));
+                float shiftX = glitchOn * sin(time * 95.0) * 0.022;
+
+                vec2 uv = vec2(fragTexCoord.x + shiftX, fragTexCoord.y);
+                if (uv.x < 0.0 || uv.x > 1.0) { finalColor = vec4(0.0); return; }
+
+                vec4 tex = texture(texture0, uv);
+                if (tex.a <= 0.005) { finalColor = vec4(0.0); return; }
+
+                // Edge glow from horizontal alpha gradient (alpha-locked)
+                float aL = (uv.x - 0.005 >= 0.0) ? texture(texture0, uv - vec2(0.005, 0.0)).a : 0.0;
+                float aR = (uv.x + 0.005 <= 1.0) ? texture(texture0, uv + vec2(0.005, 0.0)).a : 0.0;
+                float edge = clamp(abs(aR - tex.a) + abs(aL - tex.a), 0.0, 1.0);
+
+                float luma = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+                vec3 holo = tintColor * (0.35 + luma * 0.95) + vec3(pow(luma, 3.0) * 0.35);
+
+                // Fine scrolling scanlines + occasional bright vertical scan bar
+                float scanline = 0.76 + 0.24 * sin(fragTexCoord.y * 280.0 - time * 12.0);
+                float sweepPos = fract(time * 0.32);
+                float sweep = smoothstep(0.10, 0.0, abs(fragTexCoord.y - sweepPos)) * 0.38;
+
+                float flicker = 0.91 + 0.09 * sin(time * 37.0) * sin(time * 13.0);
+                float feetFade = smoothstep(1.0, 0.86, fragTexCoord.y);
+
+                vec3 rgb = (holo + tintColor * (edge * 0.85 + sweep)) * scanline * flicker;
+                float alpha = tex.a * (0.68 + edge * 0.25 + sweep * 0.25) * flicker * (0.35 + 0.65 * feetFade);
+                finalColor = vec4(rgb, clamp(alpha, 0.0, 0.92)) * fragColor;
+                return;
+            }
+
+            if (styleMode == 3) // Silhouette: solid dark figure with faint vertical tint
+            {
+                vec4 tex = texture(texture0, fragTexCoord);
+                if (tex.a <= 0.001) { finalColor = vec4(0.0); return; }
+                vec3 rgb = mix(vec3(0.04, 0.05, 0.09), tintColor * 0.16, 1.0 - fragTexCoord.y);
+                finalColor = vec4(rgb, tex.a) * fragColor;
+                return;
+            }
+
+            finalColor = texture(texture0, fragTexCoord) * fragColor;
+        }";
+
+        public static void EnsureStoryPortraitShader()
+        {
+            if (storyPortraitShader.Id != 0) return;
+            storyPortraitShader = Raylib.LoadShaderFromMemory(null, StoryPortraitShaderCode);
+            spModeLoc = Raylib.GetShaderLocation(storyPortraitShader, "styleMode");
+            spTimeLoc = Raylib.GetShaderLocation(storyPortraitShader, "time");
+            spTintLoc = Raylib.GetShaderLocation(storyPortraitShader, "tintColor");
+        }
+
+        public static void UnloadStoryShaders()
+        {
+            if (storyPortraitShader.Id != 0) Raylib.UnloadShader(storyPortraitShader);
+            storyPortraitShader = default;
+        }
+
+        static string ActiveStyleFor(string name, CharacterDef def) =>
+            actorStyles.TryGetValue(name, out var st) ? st : (def.Style ?? "none");
+
+        static int StyleModeFor(string style) => style.Trim().ToLowerInvariant() switch
+        {
+            "hidden" or "shadow" => 1,
+            "hologram"           => 2,
+            "silhouette"         => 3,
+            _                    => 0
+        };
+
         static Music cutsceneMusic;
         static bool hasCutsceneMusic;
         static float cutsceneMusicVolume;
@@ -173,9 +322,10 @@ namespace RhythmGameUI
         static void LoadNextCutscene()
         {
             cutsceneId = cutsceneQueue.Dequeue();
-            string path = Path.Combine(StoryFolder, cutsceneId + ".json");
+            string path = IsSafeStoryId(cutsceneId) ? Path.Combine(StoryFolder, cutsceneId + ".json") : "";
             try
             {
+                if (string.IsNullOrEmpty(path)) throw new InvalidOperationException("Invalid cutscene ID.");
                 cutscene = JsonSerializer.Deserialize<CutsceneFile>(File.ReadAllText(path), storyJson) ?? new();
                 cutscene.Characters = new Dictionary<string, CharacterDef>(cutscene.Characters, StringComparer.OrdinalIgnoreCase);
                 cutsceneValid = cutscene.Slides.Any(s => s.Lines.Count > 0);
@@ -210,6 +360,7 @@ namespace RhythmGameUI
             }
 
             expressions.Clear();
+            actorStyles.Clear();
             actorAppear.Clear();
             Fx.Clear();
             cutsceneEnding = false;
@@ -237,6 +388,8 @@ namespace RhythmGameUI
             slideTime = 0f;
             boxTime = 0f;
             captionTime = string.IsNullOrWhiteSpace(slide.Caption) ? 0f : 2.2f;
+            if (slide.Styles != null)
+                foreach (var kv in slide.Styles) actorStyles[kv.Key] = kv.Value;
             BeginLine(0);
         }
 
@@ -253,6 +406,10 @@ namespace RhythmGameUI
             if (line.Boss.HasValue) stageBoss = line.Boss.Value;
             if (!string.IsNullOrWhiteSpace(line.Effect)) stageEffect = line.Effect;
             if (!IsNarrator(line.Speaker) && line.Expression != null) expressions[line.Speaker] = line.Expression;
+            if (line.Styles != null)
+                foreach (var kv in line.Styles) actorStyles[kv.Key] = kv.Value;
+            if (!IsNarrator(line.Speaker) && line.Style != null)
+                actorStyles[line.Speaker] = line.Style;
 
             if (line.Shake > 0) Fx.Shake(line.Shake);
             if (!string.IsNullOrWhiteSpace(line.Flash)) { flashColor = Ui.ParseHex(line.Flash, Color.White); flashAlpha = 1f; }
@@ -369,8 +526,10 @@ namespace RhythmGameUI
             // Check Laptop fallback keys too
             if (line != null && line.RequirePitch.HasValue)
             {
-                foreach (var (key, pitch) in LaptopKeys)
-                    if (Raylib.IsKeyPressed(key) && pitch == line.RequirePitch.Value) correctNotePlayed = true;
+                int octShift = LaptopOctaveOffset();
+                foreach (var (key, basePitch) in LaptopKeys)
+                    if (Raylib.IsKeyPressed(key) && Math.Clamp(basePitch + octShift, 21, 108) == line.RequirePitch.Value)
+                        correctNotePlayed = true;
             }
 
             if (!isTransitioning && !cutsceneEnding)
@@ -408,8 +567,7 @@ namespace RhythmGameUI
             DrawCutsceneEffect(stageEffect, dt);
             DrawCutsceneEnemies(shake);
             string? speaker = line != null && !IsNarrator(line.Speaker) ? line.Speaker : null;
-            DrawActors(stageLeft, true, speaker, dt, shake);
-            DrawActors(stageRight, false, speaker, dt, shake);
+            DrawAllActors(speaker, dt, shake);
             Fx.Draw();
 
             // Letterbox bars for a cinematic frame
@@ -577,23 +735,38 @@ namespace RhythmGameUI
         static CharacterDef CharacterFor(string name) =>
             cutscene.Characters.TryGetValue(name, out var def) ? def : new CharacterDef();
 
-        static void DrawActors(List<string> names, bool left, string? speaker, float dt, Vector2 shake)
+        static void DrawAllActors(string? speaker, float dt, Vector2 shake)
         {
-            for (int i = 0; i < names.Count; i++)
+            var drawList = new List<(string name, bool left, int index, bool talking)>();
+            void Collect(List<string> names, bool left)
             {
-                string name = names[i];
-                actorAppear.TryGetValue(name, out float appear);
-                appear = Ease.Damp(appear, 1f, 9f, dt);
-                actorAppear[name] = appear;
+                for (int i = 0; i < names.Count; i++)
+                {
+                    string name = names[i];
+                    bool talking = speaker != null && speaker.Equals(name, StringComparison.OrdinalIgnoreCase);
+                    drawList.Add((name, left, i, talking));
+                }
+            }
+            Collect(stageLeft, true);
+            Collect(stageRight, false);
 
-                bool talking = speaker != null && speaker.Equals(name, StringComparison.OrdinalIgnoreCase);
-                float baseX = left ? screenWidth * (0.25f + i * 0.13f) : screenWidth * (0.8f - i * 0.13f);
-                float enter = (1 - Ease.OutCubic(appear)) * (left ? -500 : 500);
-                float bob = MathF.Sin((float)Raylib.GetTime() * (talking ? 6f : 2f) + i) * (talking ? 6f : 3f);
+            // Non-speaking characters draw first; the active speaker draws last (front layer)
+            foreach (var a in drawList.OrderBy(x => x.talking ? 1 : 0))
+            {
+                actorAppear.TryGetValue(a.name, out float appear);
+                appear = Ease.Damp(appear, 1f, 9f, dt);
+                actorAppear[a.name] = appear;
+
+                // Lower 0.75f (e.g. to 0.72f) to move the right character even further left
+                float baseX = a.left ? screenWidth * (0.25f + a.index * 0.13f) : screenWidth * (0.75f - a.index * 0.13f);
+                float enter = (1 - Ease.OutCubic(appear)) * (a.left ? -500 : 500);
+                float bob = MathF.Sin((float)Raylib.GetTime() * (a.talking ? 6f : 2f) + a.index) * (a.talking ? 6f : 3f);
                 var feet = new Vector2(baseX + enter, screenHeight - 300 + bob) + shake;
-                float brightness = speaker == null || talking ? 1f : 0.5f;
-                expressions.TryGetValue(name, out string? face);
-                DrawCharacter(name, CharacterFor(name), feet, talking ? 1.05f : 1f, brightness, face ?? "neutral", !left);
+                float brightness = speaker == null || a.talking ? 1f : 0.5f;
+                expressions.TryGetValue(a.name, out string? face);
+                var def = CharacterFor(a.name);
+                string style = ActiveStyleFor(a.name, def);
+                DrawCharacter(a.name, def, feet, a.talking ? 0.95f : 0.9f, brightness, face ?? "neutral", !a.left, style);
             }
 
             // Characters that left the stage start their slide-in again next time
@@ -606,10 +779,25 @@ namespace RhythmGameUI
         /// Draws a character: their portrait image if there is one, otherwise a placeholder body with a face.
         /// Tehilo's placeholder is the blue quadrilateral from the game, Elyra's is the pink one.
         /// </summary>
-        static void DrawCharacter(string name, CharacterDef def, Vector2 feet, float scale, float brightness, string face, bool facingLeft)
+        static void DrawCharacter(string name, CharacterDef def, Vector2 feet, float scale, float brightness, string face, bool facingLeft, string style = "none")
         {
+            int mode = StyleModeFor(style);
             Color baseCol = Ui.ParseHex(def.Color, Theme.TextDim);
+            Color styleTint = !string.IsNullOrWhiteSpace(def.StyleColor)
+                ? Ui.ParseHex(def.StyleColor, Theme.Perfect)
+                : (mode == 2 ? Theme.Perfect : baseCol);
             Color Shade(Color c) => new((int)(c.R * brightness), (int)(c.G * brightness), (int)(c.B * brightness), (int)c.A);
+
+            // Subtle hologram projector pad & light cone underneath the character
+            if (mode == 2)
+            {
+                float t = (float)Raylib.GetTime();
+                float flick = 0.85f + 0.15f * MathF.Sin(t * 23f);
+                Raylib.BeginBlendMode(BlendMode.Additive);
+                Raylib.DrawEllipse((int)feet.X, (int)feet.Y + 4, 130 * scale, 22 * scale, Theme.WithAlpha(styleTint, 0.22f * brightness * flick));
+                Raylib.DrawEllipse((int)feet.X, (int)feet.Y + 4, 72 * scale, 11 * scale, Theme.WithAlpha(Color.White, 0.35f * brightness * flick));
+                Raylib.EndBlendMode();
+            }
 
             // Real portrait if available: Assets/Story/Characters/<Portrait>_<face>.png, then <Portrait>.png
             string portrait = def.Portrait ?? name;
@@ -619,9 +807,30 @@ namespace RhythmGameUI
             {
                 float h = 560 * scale, s = h / tex.Height, w = tex.Width * s;
                 var src = new Rectangle(0, 0, facingLeft ? -tex.Width : tex.Width, tex.Height);
-                Raylib.DrawTexturePro(tex, src, new Rectangle(feet.X - w / 2, feet.Y - h, w, h), Vector2.Zero, 0f, Shade(Color.White));
+                var dest = new Rectangle(feet.X - w / 2, feet.Y - h, w, h);
+
+                if (mode != 0)
+                {
+                    EnsureStoryPortraitShader();
+                    var tintVec = new Vector3(styleTint.R / 255f, styleTint.G / 255f, styleTint.B / 255f);
+                    Raylib.BeginShaderMode(storyPortraitShader);
+                    Raylib.SetShaderValue(storyPortraitShader, spModeLoc, mode, ShaderUniformDataType.Int);
+                    Raylib.SetShaderValue(storyPortraitShader, spTimeLoc, (float)Raylib.GetTime(), ShaderUniformDataType.Float);
+                    Raylib.SetShaderValue(storyPortraitShader, spTintLoc, tintVec, ShaderUniformDataType.Vec3);
+                    Raylib.DrawTexturePro(tex, src, dest, Vector2.Zero, 0f, Shade(Color.White));
+                    Raylib.EndShaderMode();
+                }
+                else
+                {
+                    Raylib.DrawTexturePro(tex, src, dest, Vector2.Zero, 0f, Shade(Color.White));
+                }
                 return;
             }
+
+            // Fallback placeholder body also reflects hidden/hologram styles
+            if (mode == 1) baseCol = new Color((int)(baseCol.R * 0.25f), (int)(baseCol.G * 0.25f), (int)(baseCol.B * 0.25f), 255);
+            else if (mode == 2) baseCol = Theme.WithAlpha(styleTint, 0.65f);
+            else if (mode == 3) baseCol = new Color(16, 18, 28, 255);
 
             float bw = 230 * scale, bh = 420 * scale;
             Raylib.DrawEllipse((int)feet.X, (int)feet.Y + 6, bw * 0.6f, 16, new Color(0, 0, 0, 90));   // shadow
@@ -719,8 +928,15 @@ namespace RhythmGameUI
             if (!narrator)
             {
                 var def = CharacterFor(line.Speaker);
-                nameCol = Ui.ParseHex(def.Color, Theme.Accent);
-                string shown = (def.DisplayName ?? line.Speaker).ToUpperInvariant();
+                string speakerStyle = ActiveStyleFor(line.Speaker, def);
+                bool isHidden = speakerStyle.Equals("hidden", StringComparison.OrdinalIgnoreCase);
+
+                nameCol = isHidden ? Theme.TextDim : Ui.ParseHex(def.Color, Theme.Accent);
+                string rawName = !string.IsNullOrWhiteSpace(line.DisplayName) ? line.DisplayName
+                               : isHidden ? (def.HiddenName ?? "???")
+                               : (def.DisplayName ?? line.Speaker);
+                string shown = rawName.ToUpperInvariant();
+
                 var m = Ui.Measure(shown, 34);
                 var tag = new Rectangle(box.X + 40, box.Y - 30, m.X + 48, 56);
                 Raylib.DrawRectangleRounded(tag, 0.5f, 10, nameCol);

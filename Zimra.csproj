@@ -8,6 +8,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);DEV_TOOLS</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Melanchall.DryWetMidi" Version="8.0.3" />
     <PackageReference Include="Raylib-cs" Version="8.1.0" />
@@ -17,6 +21,7 @@
     <None Update="Levels\**\*.*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
     <None Update="Assets\**\*.*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
     <None Update="Story\**\*.*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+    <None Update="SFX\*.mp3"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
   </ItemGroup>
 
 </Project>

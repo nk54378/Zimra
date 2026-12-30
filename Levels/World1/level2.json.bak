@@ -1,0 +1,21 @@
+{
+    "InitialBackgroundColorHex": "#453953",
+    "InitialStaveColorHex": "#FFFFFF99",
+    "InitialNoteColorHex": "#FFFFFF",
+    "Events": [
+        {
+            "Bar": 25,
+            "Beat": 1,
+            "EventType": "ToggleLowNoteGuide",
+            "ToggleState": false
+        }
+    ],
+    "SongName": "Ode to Joy (Dubstep Mix)",
+    "Author": "L. V. Beethoven",
+    "Genre": "Dubstep",
+    "PreviewImage": "W1L2",
+    "LocationName": "Lantern Path",
+    "InitialLowNoteGuide": true,
+    "InitialBackground": "bg_starry2",
+    "InitialFloorColorHex": "Light Background"
+}

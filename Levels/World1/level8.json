@@ -1,0 +1,10 @@
+{
+    "SongName": "The Blue Danube",
+    "InitialBackground": "bg_mountains",
+    "InitialBackgroundColorHex": "#001133",
+    "InitialStaveColorHex": "#FFFFFF99",
+    "InitialNoteColorHex": "#FFFFFF",
+    "Events": [],
+    "PreviewImage": "W1L8",
+    "LocationName": "The Avoria River"
+}

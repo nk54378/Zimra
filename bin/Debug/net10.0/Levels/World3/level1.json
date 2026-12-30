@@ -67,6 +67,15 @@
             "IsUnderlined": false
         },
         {
+            "EventType": "SpawnFreestyle",
+            "Bar": 5,
+            "Beat": 1,
+            "LeaveBar": 15,
+            "LeaveBeat": 1,
+            "TargetPoints": 1000,
+            "FreestyleStyle": "Major"
+        },
+        {
             "Bar": 5,
             "Beat": 1,
             "EventType": "PulseColor",

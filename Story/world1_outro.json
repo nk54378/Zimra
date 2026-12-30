@@ -1,0 +1,645 @@
+{
+    "Characters": {
+        "Tehilo": {
+            "Color": "#FA3638",
+            "Shape": "quad"
+        },
+        "Elyra": {
+            "Color": "#c1b3ff",
+            "Shape": "round"
+        },
+        "The Composer": {
+            "Color": "#554B68",
+            "Shape": "quad"
+        },
+        "Varek": {
+            "Color": "#1a0b42",
+            "Shape": "quad"
+        },
+        "ObsKeeper": {
+            "Color": "#7e93e0",
+            "Shape": "round"
+        },
+        "King Rhovan": {
+            "Color": "#DFB06A",
+            "Shape": "quad"
+        },
+        "Azaro": {
+            "Color": "#FF934D",
+            "Shape": "quad"
+        }
+    },
+    "Slides": [
+        {
+            "Background": "W1LX",
+            "BackgroundColor": "#1C3A4A",
+            "BackgroundColor2": "#0A1418",
+            "BackgroundBrightness": 0.6,
+            "Effect": "calm",
+            "Caption": "AUVORA",
+            "CaptionSub": "The Great Observatory — After the battle",
+            "Left": [
+                "Tehilo"
+            ],
+            "Right": [
+                "Elyra"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "Narrator",
+                    "Text": "The last notes fade into the night. Varek has vanished, leaving only the broken transmitter and a trail of retreating enemies."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "Ha! Did you see him leave? All that talk, and he couldn't even finish his own fight!"
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "I think I might actually be getting good at this."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "sad",
+                    "Text": "Tehilo. I wouldn't celebrate just yet."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "neutral",
+                    "Text": "Oh, come on. We won! You could at least look impressed."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "neutral",
+                    "Text": "That cyan light you were following? I created it to show you the notes an octave higher, where they were easier to read."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "Right. Which is how I got through those ridiculously low notes. Thanks, by the way."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "sad",
+                    "Text": "And Varek knew exactly when to destroy it. That wasn't a lucky hit."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "surprised",
+                    "Text": "...So he was watching how I fought?"
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "sad",
+                    "Text": "Someone was. And if they can interfere with a guide I made that easily, we need to be much more careful."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "Well, they'll have to try harder than that next time."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "neutral",
+                    "Text": "I sincerely hope there isn't a next time."
+                }
+            ]
+        },
+        {
+            "Background": "bg_dubrath",
+            "BackgroundColor": "#421C25",
+            "BackgroundColor2": "#120D18",
+            "BackgroundBrightness": 0.38,
+            "Effect": "signal",
+            "Caption": "DUBRATH",
+            "CaptionSub": "Departure platform",
+            "Left": [
+                "The Composer"
+            ],
+            "Right": [
+                "Varek"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "Narrator",
+                    "Text": "Far beneath Dubrath, Varek returns to the departure platform. A transport hums beside the same dark figure who gave him his orders."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "You're back. How did the field test go?"
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "neutral",
+                    "Text": "As instructed. The low-frequency broadcast reached Auvora, and I destroyed the cyan guide during the second passage."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "And the boy?"
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "neutral",
+                    "Text": "He struggled. Quite badly, at first."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "sad",
+                    "Text": "But... he kept going. Even after the guide was gone."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "Then the test was a success."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "surprised",
+                    "Text": "A success? He got through our forces, and the observatory is still standing."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "We weren't testing whether an observatory could be destroyed, Varek. We were testing whether the new transmission could adapt to its target."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "sad",
+                    "Text": "Of course. I just thought his progress might become... inconvenient."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "You are thinking about one boy. I am thinking about what this technology will do across entire worlds."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "neutral",
+                    "Text": "...Yes. You're right. It was foolish of me to worry."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "Not foolish. Merely unnecessary. We have what we need from Dubrath. The next stage awaits."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "neutral",
+                    "Text": "Then we should leave before anyone notices what's missing."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "Precisely. Mbelumi is waiting."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "The transport lifts into the volcanic haze. Below, the machinery they leave behind continues to pulse.",
+                    "Shake": 6,
+                    "Flash": "#EA7950"
+                }
+            ]
+        },
+        {
+            "Background": "bg_observatory",
+            "BackgroundColor": "#1C3A4A",
+            "BackgroundColor2": "#0A1418",
+            "BackgroundBrightness": 0.35,
+            "Effect": "alarm",
+            "Left": [
+                "Tehilo"
+            ],
+            "Right": [
+                "Elyra"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "Narrator",
+                    "Text": "Back on Auvora, the damaged transmitter gives a sudden, violent pulse. A fresh wave of enemy shapes pours through the observatory doors.",
+                    "Shake": 14,
+                    "Enemies": 6
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "surprised",
+                    "Text": "Oh, you have GOT to be joking!"
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "sad",
+                    "Text": "Stay behind me! ...No, wait. The staff is still broken."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "hurt",
+                    "Text": "I was having such a good day for about ten seconds."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "A ring of white light erupts from the upper balcony. The enemies freeze, then scatter as the light sweeps through the room.",
+                    "Shake": 12,
+                    "Flash": "#E5FFFF",
+                    "Enemies": 0,
+                    "Right": [
+                        "ObsKeeper"
+                    ]
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "angry",
+                    "Text": "Away from the control array! All of you!"
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "surprised",
+                    "Text": "...Another person with an exploding light trick?"
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "I am the keeper of this observatory. And you two appear to have brought me a considerable amount of trouble."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "angry",
+                    "Text": "We didn't bring them! We were trying to stop them."
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "Then we have that much in common. Their transmitter sealed me inside the upper relay chamber. Once it went quiet, I could finally activate the observatory's defences."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "neutral",
+                    "Text": "So... you're on our side?"
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "Provided you don't break anything else."
+                }
+            ]
+        },
+        {
+            "Background": "bg_observatory",
+            "BackgroundColor": "#1C3A4A",
+            "BackgroundColor2": "#0A1418",
+            "BackgroundBrightness": 0.8,
+            "Effect": "calm",
+            "Left": [
+                "Tehilo",
+                "Elyra"
+            ],
+            "Right": [
+                "ObsKeeper"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "Now. You both look like you've been through a storm. What is it you came here for?"
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "sad",
+                    "Text": "I'm looking for my friends. We were separated when Zimra was attacked, and I haven't been able to reach any of them."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "neutral",
+                    "Text": "Elyra said the observatory might have picked up their signals."
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "It may have. But first, there are a couple of things we ought to repair."
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "Elyra, let me see that staff."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "neutral",
+                    "Text": "The focusing crystal was damaged by an explosion. A controlled explosion, before anyone asks."
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "Of course it was."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "The keeper sets the staff into a ring of crystalline light. The damaged crystal realigns, and a clear pulse runs along its length.",
+                    "Flash": "#C9B8FF"
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "happy",
+                    "Text": "It's working! Oh, that feels much better. Thank you!"
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "And you, Tehilo. You said you arrived by ship?"
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "neutral",
+                    "Text": "More or less. It's a long story."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "Tehilo touches his wristband. Blue geometric light unfolds into the outline of a small, battered spacecraft.",
+                    "Flash": "#7DD9FF"
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "surprised",
+                    "Text": "Ah. A projected vessel stored through your wrist device. That is remarkably sophisticated."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "hurt",
+                    "Text": "It would be more sophisticated if it could actually fly properly."
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "I can restore the damaged power channels and stabilise the projection. But some of these systems are Zimran technology, which I don't recognise."
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "It should manage a journey. Don't expect miracles beyond that."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "A working ship AND a working staff? You're my new favourite person on this planet."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "neutral",
+                    "Text": "Oh, really?"
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "Second favourite. Very close second."
+                }
+            ]
+        },
+        {
+            "Background": "bg_observatory",
+            "BackgroundColor": "#1C3A4A",
+            "BackgroundColor2": "#0A1418",
+            "BackgroundBrightness": 0.55,
+            "Effect": "signal",
+            "Left": [
+                "Tehilo",
+                "Elyra"
+            ],
+            "Right": [
+                "ObsKeeper"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "Narrator",
+                    "Text": "With power restored, the observatory's great lens turns towards the sky. Hundreds of old transmissions ripple across its display."
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "Let's see what the network recorded after the attack on Zimra."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "neutral",
+                    "Text": "Try the distress channels first. His wristband has been searching for a response ever since he arrived."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "A faint signal flickers into view, almost swallowed by interference.",
+                    "Flash": "#72DDE7"
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "surprised",
+                    "Text": "Wait—there! Is that from Zimra?"
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "The signature is consistent with a Zimran transmission. But it's weak. I can't tell who sent it, or when it was last relayed."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "sad",
+                    "Text": "Can you tell where it came from?"
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "Not precisely. The clearest trace passes through Dubrath. A volcanic world, several systems away."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "surprised",
+                    "Text": "Dubrath... That would explain the unusually low broadcasts we just encountered."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "neutral",
+                    "Text": "Then that's where I'm going. If there's even a chance one of my friends is there, I have to try."
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "Understand that a relay is not necessarily the source. Dubrath is a lead, not an answer."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "It's the first lead I've had. That's enough for me."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "neutral",
+                    "Text": "And I'm coming with you. Those broadcasts came from somewhere, and I want to know who's sending them."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "surprised",
+                    "Text": "You're sure? This could get dangerous."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "happy",
+                    "Text": "Tehilo, I met you while being attacked by an army of musical monsters. We passed \"dangerous\" quite some time ago."
+                },
+                {
+                    "Speaker": "ObsKeeper",
+                    "Expression": "neutral",
+                    "Text": "Then take care of each other. And please try not to crash into the next planet."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "No promises."
+                }
+            ]
+        },
+        {
+            "Background": "bg_auvora",
+            "BackgroundColor": "#1C3A4A",
+            "BackgroundColor2": "#0A1418",
+            "BackgroundBrightness": 0.7,
+            "Effect": "calm",
+            "Caption": "AUVORA",
+            "CaptionSub": "Departure",
+            "Left": [
+                "Tehilo"
+            ],
+            "Right": [
+                "Elyra"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "Narrator",
+                    "Text": "At the edge of the observatory, Tehilo raises his wrist. The repaired ship unfolds from a shimmer of blue light, its hull slowly taking shape.",
+                    "Flash": "#7DD9FF"
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "Okay. It looks a lot less likely to fall apart now."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "neutral",
+                    "Text": "That is a remarkably low standard for a spacecraft."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "You're welcome to walk to Dubrath instead."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "neutral",
+                    "Text": "...I'll take my chances."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "The ship rises above the crystal mountains and turns towards a distant, ember-coloured world. Far ahead, a new signal begins to pulse."
+                }
+            ]
+        },
+        {
+            "Background": "bg_dubrath",
+            "BackgroundColor": "#421C25",
+            "BackgroundColor2": "#120D18",
+            "BackgroundBrightness": 0.48,
+            "Effect": "signal",
+            "Caption": "DUBRATH",
+            "CaptionSub": "Royal watchtower",
+            "Left": [
+                "King Rhovan"
+            ],
+            "Right": [
+                "Azaro"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "Narrator",
+                    "Text": "In Dubrath's royal watchtower, an unfamiliar spacecraft appears on a border monitor. Warning lights spread across the display."
+                },
+                {
+                    "Speaker": "King Rhovan",
+                    "Expression": "angry",
+                    "Text": "Another unidentified ship. Have the defence batteries ready."
+                },
+                {
+                    "Speaker": "Azaro",
+                    "Expression": "neutral",
+                    "Text": "Already? We don't even know who's inside it."
+                },
+                {
+                    "Speaker": "King Rhovan",
+                    "Expression": "angry",
+                    "Text": "The last strangers to approach our kingdom brought devastation. I will not let it happen twice."
+                },
+                {
+                    "Speaker": "Azaro",
+                    "Expression": "neutral",
+                    "Text": "I remember. But look at that vessel. The stabilisers are barely holding, and it's not making an attack run."
+                },
+                {
+                    "Speaker": "King Rhovan",
+                    "Expression": "neutral",
+                    "Text": "Or it wants us to believe that."
+                },
+                {
+                    "Speaker": "Azaro",
+                    "Expression": "happy",
+                    "Text": "If that's a warship, someone ought to tell its pilot. They're flying like they've never seen a landing strip."
+                },
+                {
+                    "Speaker": "King Rhovan",
+                    "Expression": "angry",
+                    "Text": "This is not amusing, Azaro."
+                },
+                {
+                    "Speaker": "Azaro",
+                    "Expression": "neutral",
+                    "Text": "I know. Which is why I'm suggesting we bring them in somewhere secure instead of shooting first."
+                },
+                {
+                    "Speaker": "King Rhovan",
+                    "Expression": "neutral",
+                    "Text": "And if they are enemy agents?"
+                },
+                {
+                    "Speaker": "Azaro",
+                    "Expression": "neutral",
+                    "Text": "Then we'll find out what they know. If they're not... perhaps we'll finally have some help."
+                },
+                {
+                    "Speaker": "King Rhovan",
+                    "Expression": "angry",
+                    "Text": "You are far too willing to give strangers the benefit of the doubt."
+                },
+                {
+                    "Speaker": "Azaro",
+                    "Expression": "happy",
+                    "Text": "And you're far too willing to turn visitors into ash. There must be a middle ground."
+                },
+                {
+                    "Speaker": "King Rhovan",
+                    "Expression": "neutral",
+                    "Text": "Very well. Detain them when they land. You will question them personally. Under guard."
+                },
+                {
+                    "Speaker": "Azaro",
+                    "Expression": "happy",
+                    "Text": "Of course, Your Majesty. I'll be on my best behaviour."
+                },
+                {
+                    "Speaker": "King Rhovan",
+                    "Expression": "neutral",
+                    "Text": "That is precisely what concerns me."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "Outside, Dubrath's volcanic skies burn orange. The unidentified ship descends towards the guarded landing grounds."
+                }
+            ]
+        }
+    ]
+}

@@ -28,5 +28,17 @@
     "Accuracy": 59.583336,
     "Rank": "D",
     "MaxCombo": 1
+  },
+  "Levels/World3/level2.mid": {
+    "Score": 22350,
+    "Accuracy": 48.16384,
+    "Rank": "F",
+    "MaxCombo": 8
+  },
+  "Levels/World2/level1.mid": {
+    "Score": 0,
+    "Accuracy": 0,
+    "Rank": "F",
+    "MaxCombo": 0
   }
 }

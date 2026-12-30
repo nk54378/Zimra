@@ -1,24 +1,323 @@
-// Before the Auvora boss: plays the first time the player starts World 1's last level.
 {
     "Characters": {
-        "Tehilo": { "Color": "#66BFFF", "Shape": "quad" },
-        "Elyra":  { "Color": "#FF64C8", "Shape": "round" }
+        "Tehilo": {
+            "Color": "#FA3638",
+            "Shape": "quad"
+        },
+        "Elyra": {
+            "Color": "#c1b3ff",
+            "Shape": "round"
+        },
+        "The Composer": {
+            "Color": "#554B68",
+            "Style": "hidden",
+            "Shape": "quad"
+        },
+        "Varek": {
+            "Color": "#1a0b42",
+            "Shape": "quad"
+        }
     },
     "Slides": [
         {
-            "Background": "bg_auvora",
+            "Background": "bg_dubrath",
+            "BackgroundColor": "#421C25",
+            "BackgroundColor2": "#120D18",
             "BackgroundBrightness": 0.4,
             "Effect": "signal",
-            "Caption": "THE SOURCE",
-            "CaptionSub": "Auvora",
-            "Left": ["Tehilo"],
-            "Right": ["Elyra"],
+            "Caption": "DUBRATH",
+            "CaptionSub": "Somewhere beneath the volcanic capital",
+            "Left": [
+                "The Composer"
+            ],
+            "Right": [
+                "Varek"
+            ],
             "Lines": [
-                { "Speaker": "Elyra", "Expression": "scared", "Text": "The signal's never been this loud. Look at the sky, it's filling every line." },
-                { "Speaker": "Tehilo", "Expression": "neutral", "Text": "This is where it's coming from. Something must be guarding the transmitter." },
-                { "Speaker": "Narrator", "Text": "The ground split open, and something enormous rose to meet them.", "Shake": 18, "Flash": "#FA3834", "Effect": "alarm", "Boss": true },
-                { "Speaker": "Elyra", "Expression": "angry", "Text": "Ready, Tehilo? Treble's yours." },
-                { "Speaker": "Tehilo", "Expression": "angry", "Text": "And the bass is yours. Let's play it louder than they do." }
+                {
+                    "Speaker": "Narrator",
+                    "Text": "Far beneath Dubrath's volcanic surface, two figures stand before a wall of pulsing musical signals. One remains almost entirely in shadow."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "Our work here is finished. Prepare to leave Dubrath."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "neutral",
+                    "Text": "Everything's ready. Although... there's something you should see before we go."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "The boy from Zimra?"
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "sad",
+                    "Text": "He's made it through Auvora's defences. At this rate, he'll reach the observatory any moment."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "angry",
+                    "Text": "He's been reading our broadcasts and predicting the attacks. We've lost entire groups to him."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "And yet he is only beginning to understand what he's reading."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "surprised",
+                    "Text": "You're not worried?"
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "About one boy who has only just learned his notes? No. Don't mistake progress for a threat."
+                }
+            ]
+        },
+        {
+            "Background": "bg_dubrath",
+            "BackgroundColor": "#421C25",
+            "BackgroundColor2": "#120D18",
+            "BackgroundBrightness": 0.4,
+            "Effect": "signal",
+            "Left": [
+                "The Composer"
+            ],
+            "Right": [
+                "Varek"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "In fact, his timing is rather convenient. We need to test the low-frequency technology we've developed here."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "surprised",
+                    "Text": "You want me to take the prototype to Auvora?"
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "Precisely. Let him hear what Dubrath has to offer."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "neutral",
+                    "Text": "There is one complication. When the notes descend too far below the stave, he follows a cyan light hovering an octave above them."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "neutral",
+                    "Text": "It lets him work out the lower notes without reading all those ledger lines."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "Then that light is a weakness, not a strength. Watch for it."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "Give him time to rely on it. Then destroy it, when he needs it most."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "neutral",
+                    "Text": "And if he learns to read the notes without it?"
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "Then at least we will have learned something useful from this experiment."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "happy",
+                    "Text": "Heh. I think I'm going to enjoy this."
+                },
+                {
+                    "Speaker": "The Composer",
+                    "Expression": "neutral",
+                    "Text": "Don't let enjoyment distract you. I have another destination to attend to. Meet me when you're finished."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "The signals dim. One figure departs into the shadows; the other turns towards a newly activated transmitter.",
+                    "Shake": 5,
+                    "Flash": "#EA7950"
+                }
+            ]
+        },
+        {
+            "Background": "W1LX",
+            "BackgroundColor": "#1C3A4A",
+            "BackgroundColor2": "#0A1418",
+            "BackgroundBrightness": 0.72,
+            "Effect": "calm",
+            "Caption": "AUVORA",
+            "CaptionSub": "The Great Observatory",
+            "Left": [
+                "Tehilo"
+            ],
+            "Right": [
+                "Elyra"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "Narrator",
+                    "Text": "After their long journey through the crystalline mountains, Tehilo and Elyra finally reach the observatory. Its towers stand silent beneath the stars."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "hurt",
+                    "Text": "Finally! Please tell me we didn't climb all this way for another locked door."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "neutral",
+                    "Text": "If the observatory's archive is still working, we might be able to trace the signals from your friends."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "neutral",
+                    "Text": "Good. Because I am not climbing another mountain after this."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "surprised",
+                    "Text": "Strange... the doors are already open."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "That's a good thing, isn't it?"
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "sad",
+                    "Text": "Not when the entire observatory is supposed to be sealed."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "A low, unfamiliar vibration rolls through the floor. The cyan guide-light above the distant stave flickers, then steadies.",
+                    "Shake": 6
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "sad",
+                    "Text": "Please tell me that's just the building settling."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "angry",
+                    "Text": "It isn't. Someone's transmitting from inside."
+                }
+            ]
+        },
+        {
+            "Background": "W1LX",
+            "BackgroundColor": "#1C3A4A",
+            "BackgroundColor2": "#0A1418",
+            "BackgroundBrightness": 0.45,
+            "Effect": "alarm",
+            "Left": [
+                "Tehilo",
+                "Elyra"
+            ],
+            "Right": [
+                "Varek"
+            ],
+            "Lines": [
+                {
+                    "Speaker": "Narrator",
+                    "Text": "A stranger steps into view beside the observatory's control array. A small, unfamiliar device hums at his side.",
+                    "Flash": "#EA7950",
+                    "Shake": 8
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "evil",
+                    "Text": "Well, well. The famous little note-reader. I was beginning to think you'd get lost on the way up."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "angry",
+                    "Text": "Who are you? And what are you doing in the observatory?"
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "evil",
+                    "Text": "Varek. And at the moment? Waiting for you."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "angry",
+                    "Text": "You're with the people attacking Auvora."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "confident",
+                    "Text": "Very observant. I can see why they keep you around."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "angry",
+                    "Text": "Then you're the one standing between us and those records."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "neutral",
+                    "Text": "Afraid so. Though I wouldn't be in such a hurry to read them. You've barely survived the music so far."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "happy",
+                    "Text": "Funny. Your friends didn't seem to think so when I knocked them down."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "confident",
+                    "Text": "Those? Warm-up exercises. I've brought something rather different."
+                },
+                {
+                    "Speaker": "Elyra",
+                    "Expression": "surprised",
+                    "Text": "Tehilo, that device... it's transmitting much lower than anything we've encountered."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "neutral",
+                    "Text": "Low notes? I've dealt with those before."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "evil",
+                    "Text": "Oh, I'm counting on it."
+                },
+                {
+                    "Speaker": "Tehilo",
+                    "Expression": "angry",
+                    "Text": "Great. Then you'll know what's coming."
+                },
+                {
+                    "Speaker": "Varek",
+                    "Expression": "angry",
+                    "Text": "Go on, then. Let's see how well you read when the music gets serious."
+                },
+                {
+                    "Speaker": "Narrator",
+                    "Text": "Varek activates the device. The observatory shudders as a deep musical pattern spreads across the sky.",
+                    "Shake": 15,
+                    "Flash": "#EA7950"
+                }
             ]
         }
     ]

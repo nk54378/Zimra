@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Zimra")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+57cdcf0121ffe2ef987ea3eb78085f2a8ce2a41d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Zimra")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Zimra")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

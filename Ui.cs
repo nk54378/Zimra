@@ -143,12 +143,23 @@ namespace RhythmGameUI
         }
 
         /// <summary>Cuts text with "..." so it fits a width.</summary>
+        // Fit is called every frame for HUD/menu labels; trimming a long label built a new string per character per
+        // frame. Remember recent results so it only does that work when the text, width or size changes.
+        static readonly Dictionary<(string, float, float, uint), string> fitCache = new();
         public static string Fit(string text, float width, float size, Font? font = null)
         {
             if (width <= 0) return "";
-            if (Measure(text, size, font).X <= width) return text;
-            while (text.Length > 0 && Measure(text + "...", size, font).X > width) text = text[..^1];
-            return text + "...";
+            var key = (text, width, size, font?.Texture.Id ?? 0u);
+            if (fitCache.TryGetValue(key, out var hit)) return hit;
+            string result = text;
+            if (Measure(text, size, font).X > width)
+            {
+                while (text.Length > 0 && Measure(text + "...", size, font).X > width) text = text[..^1];
+                result = text + "...";
+            }
+            if (fitCache.Count > 512) fitCache.Clear();
+            fitCache[key] = result;
+            return result;
         }
 
         // ---------------- Panels & buttons ----------------
@@ -199,7 +210,12 @@ namespace RhythmGameUI
             Color textCol = enabled ? Theme.Text : Theme.TextFaint;
             Text(text, r.X + r.Width / 2 - m.X / 2, r.Y + r.Height / 2 - m.Y / 2, size, textCol);
 
-            return hover && Raylib.IsMouseButtonPressed(MouseButton.Left);
+            bool clicked = hover && Raylib.IsMouseButtonPressed(MouseButton.Left);
+            if (clicked) 
+            {
+                Raylib_cs.Raylib.PlaySound(Program.sfxButtonRegular);
+            }
+            return clicked;
         }
 
         // ---------------- Helpers ----------------
@@ -239,7 +255,7 @@ namespace RhythmGameUI
     /// <summary>Particles, expanding rings and screen shake.</summary>
     static class Fx
     {
-        static readonly List<Particle> particles = new();
+        static readonly List<Particle> particles = new(512);
         static readonly List<(Vector2 pos, float life, float max, float r0, float r1, float thick, Color col)> rings = new();
         static readonly Random rng = new();
         static float shake;
@@ -257,7 +273,8 @@ namespace RhythmGameUI
                 {
                     Pos = pos, Vel = new Vector2(MathF.Cos(a), MathF.Sin(a)) * s,
                     Life = life * Rand(0.6f, 1f), MaxLife = life, Size = size * Rand(0.5f, 1.2f),
-                    Rot = Rand(0, 360), RotVel = Rand(-540, 540), Col = col, Square = rng.Next(2) == 0, Gravity = gravity
+                    Rot = Rand(0, 360), RotVel = Rand(-540, 540), Col = col, Square = rng.Next(2) == 0, Gravity = gravity,
+                    Drag = 2.5f
                 });
             }
         }
@@ -267,6 +284,13 @@ namespace RhythmGameUI
 
         public static void Shake(float amount) => shake = Math.Max(shake, amount);
 
+        /// <summary>Lets any screen shake die away (used while gameplay is paused and Update gets no time).</summary>
+        public static void SettleShake(float dt)
+        {
+            shake = Math.Max(0, shake - dt * 60f);
+            ShakeOffset = shake > 0.1f ? new Vector2(Rand(-shake, shake), Rand(-shake, shake)) : Vector2.Zero;
+        }
+
         public static void Clear() { particles.Clear(); rings.Clear(); shake = 0; ShakeOffset = Vector2.Zero; }
 
         public static void Update(float dt)
@@ -275,11 +299,18 @@ namespace RhythmGameUI
             {
                 var p = particles[i];
                 p.Life -= dt;
-                if (p.Life <= 0) { particles.RemoveAt(i); continue; }
+                if (p.Life <= 0)
+                {
+                    // Swap-remove: order doesn't matter for additive particles, and RemoveAt shifted the whole list
+                    particles[i] = particles[^1];
+                    particles.RemoveAt(particles.Count - 1);
+                    continue;
+                }
                 p.Vel *= MathF.Exp(-p.Drag * dt);
                 p.Vel.Y += p.Gravity * dt;
                 p.Pos += p.Vel * dt;
                 p.Rot += p.RotVel * dt;
+                particles[i] = p;
             }
             for (int i = rings.Count - 1; i >= 0; i--)
             {

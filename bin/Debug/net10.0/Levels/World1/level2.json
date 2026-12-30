@@ -1,29 +1,94 @@
 {
-  "InitialBackgroundColorHex": "#001133",
-    "InitialStaveColorHex": "#FFFFFF",
+    "InitialBackgroundColorHex": "#453953",
+    "InitialStaveColorHex": "#FFFFFF99",
     "InitialNoteColorHex": "#FFFFFF",
-  "Events": [
-    {
-      "TimeSeconds": 0.0,
-      "EventType": "ToggleBassClef",
-      "ToggleState": true
-    },
-    {
-      "TimeSeconds": 10.0,
-      "EventType": "ToggleBassClef",
-      "ToggleState": false
-    },
-    {
-      "EventType": "SpawnDecoration",
-      "ID": "hover_arrow",
-      "TextureName": "arrow",
-      "Bar": 4,
-      "Beat": 2.0,
-      "StaffStep": 10,
-      "Scale": 1.5,
-      "SpinSpeed": 90.0,
-      "BobSpeed": 4.0,
-      "BobAmplitude": 15.0
-    }
-  ]
+    "Events": [
+        {
+            "Bar": 1,
+            "Beat": 1,
+            "EventType": "ToggleStaveBackdrop",
+            "ToggleState": true
+        },
+        {
+            "Bar": 1,
+            "Beat": 1,
+            "EventType": "AnimateEffect",
+            "EffectName": "Color Filter",
+            "Intensity": 1,
+            "Angle": 0,
+            "FilterMode": 0,
+            "DurationBeats": 0
+        },
+        {
+            "Bar": 5,
+            "Beat": 1,
+            "EventType": "AnimateEffect",
+            "EffectName": "Color Filter",
+            "Intensity": 0,
+            "Angle": 0,
+            "FilterMode": 0,
+            "DurationBeats": 16
+        },
+        {
+            "Bar": 9,
+            "Beat": 1,
+            "EventType": "PulseColor",
+            "Target": "Background",
+            "FadeInBeats": 0,
+            "HoldBeats": 3,
+            "FadeOutBeats": 1.6,
+            "ColorHex": "#7600CE",
+            "IsAdditive": false
+        },
+        {
+            "Bar": 9,
+            "Beat": 3,
+            "EventType": "PulseEffect",
+            "EffectName": "Color Filter",
+            "Intensity": 1,
+            "Angle": 0,
+            "FilterMode": 0,
+            "FadeInBeats": 0,
+            "HoldBeats": 0,
+            "FadeOutBeats": 1
+        },
+        {
+            "Bar": 10,
+            "Beat": 3,
+            "EventType": "PulseEffect",
+            "EffectName": "Color Filter",
+            "Intensity": 1,
+            "Angle": 0,
+            "FilterMode": 0,
+            "FadeInBeats": 0,
+            "HoldBeats": 0,
+            "FadeOutBeats": 1
+        },
+        {
+            "Bar": 11,
+            "Beat": 3,
+            "EventType": "PulseEffect",
+            "EffectName": "Color Filter",
+            "Intensity": 1,
+            "Angle": 0,
+            "FilterMode": 0,
+            "FadeInBeats": 0,
+            "HoldBeats": 0,
+            "FadeOutBeats": 1
+        },
+        {
+            "Bar": 25,
+            "Beat": 1,
+            "EventType": "ToggleLowNoteGuide",
+            "ToggleState": false
+        }
+    ],
+    "SongName": "Ode to Joy (Dubstep Mix)",
+    "Author": "L. V. Beethoven",
+    "Genre": "Dubstep",
+    "PreviewImage": "W1L2",
+    "LocationName": "Lantern Path",
+    "InitialLowNoteGuide": true,
+    "InitialBackground": "bg_starry3",
+    "InitialFloorColorHex": "Light Background"
 }

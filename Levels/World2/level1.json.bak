@@ -1,0 +1,13 @@
+{
+    "SongName": "Kawasaki",
+    "Author": "Subshock & Evangelos",
+    "Genre": "Bass House",
+    "InitialBackground": "bg_volcano",
+    "InitialBackgroundColorHex": "#24003b",
+    "InitialStaveColorHex": "#9c00ff",
+    "InitialNoteColorHex": "#FFFFFF",
+    "AudioSyncOffset": -0.06,
+    "Events": [
+
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "InitialBackgroundColorHex": "#001133",
+    "InitialStaveColorHex": "#FFFFFF99",
+    "InitialNoteColorHex": "#FFFFFF",
+    "Banter": [
+        "Elyra: Tehilo, this is the fifth time you've tripped over a stone...",
+        "Tehilo: Well it would help if it weren't always so dark and spacy on this planet!",
+        "Elyra: That's thanks to something Auvorans call 'night'. Try crash landing in the morning next time."
+    ],
+    "Events": [],
+    "SongName": "Happy Birthday",
+    "PreviewImage": "W1L3",
+    "LocationName": "Crystal Forest",
+    "InitialLowNoteGuide": true
+}

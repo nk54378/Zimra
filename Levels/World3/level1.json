@@ -6,7 +6,7 @@
     "InitialBackgroundColorHex": "#001133",
     "InitialStaveColorHex": "#FFFFFF",
     "InitialNoteColorHex": "#FFFFFF",
-    "AudioSyncOffset": -0.06,
+    "AudioSyncOffset": 0.0,
     "Events": [
         {
             "Bar": 1,
@@ -65,6 +65,15 @@
             "OutlineColorHex": "#000000",
             "IsBold": true,
             "IsUnderlined": false
+        },
+        {
+            "EventType": "SpawnFreestyle",
+            "Bar": 5,
+            "Beat": 1,
+            "LeaveBar": 15,
+            "LeaveBeat": 1,
+            "TargetPoints": 1000,
+            "FreestyleStyle": "Major"
         },
         {
             "Bar": 5,
