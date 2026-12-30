@@ -1,9 +1,9 @@
-<<<<<<< HEAD
+
 bin/
 obj/
 .vs/
 *.user
-=======
+
 # macOS
 .DS_Store
 
@@ -21,4 +21,4 @@ obj/
 # NuGet
 *.nupkg
 packages/
->>>>>>> 604d5420e2707c69dbd3b77afdfe53c4b26fd17f
+
